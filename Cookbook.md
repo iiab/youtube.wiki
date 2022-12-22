@@ -65,13 +65,13 @@ Please note this document is about our fork of the original youtube2zim project 
 Once the dependencies are installed, you can proceed to the youtube2zim [installation](#installation).
 
 ## :wrench: Installation
-  1. Start by cloning the `tubetools` branch to /opt/iiab/youtube   
+  1. Start by cloning [https://github.com/iiab/youtube](https://github.com/iiab/youtube) to `/opt/iiab/youtube`   
   ```
   mkdir -p /opt/iiab/
   cd /opt/iiab/
-  git clone --branch tubetools https://github.com/georgejhunt/youtube
+  git clone https://github.com/iiab/youtube
   ```
-> **NB** Since some changes highlighted in this document are not yet merged in `tubetools` branch of https://github.com/georgejhunt/youtube, please refer for now to `json-replacer` branch of https://github.com/deldesir/youtube for this step.
+> **NB** Since some changes highlighted in this document are not yet merged in `main` branch of https://github.com/iiab/youtube, please refer for now to `main` branch of https://github.com/deldesir/youtube for this step.
 
   2. Install the dependencies in a virtual environment:
   ```
