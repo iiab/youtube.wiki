@@ -22,7 +22,7 @@ The ZIM file format, being an open file format that stores wiki content for offl
 
 ## Before You Begin
 
-Please note this document is about our fork of the original youtube2zim project available right [here](https://github.com/georgejhunt/youtube), on the branch `tubetools`. The original project is available [here](https://github.com/openzim/youtube). The fork is used to test, develop new features and customize our own ZIM files. The original project is used to generate the official ZIM files.
+Please note this document is about our fork of the original youtube2zim project available right [here](https://github.com/iiab/youtube). The original project is available [here](https://github.com/openzim/youtube). The fork is used to test, develop new features and customize our own ZIM files. The original project is used to generate the official ZIM files.
 
 ## :hammer: Requirements
 1. [Hardware](#hardware)
