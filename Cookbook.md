@@ -31,7 +31,7 @@ Please note this document is about our fork of the original youtube2zim project 
 
 2. [Software](#software)
   * Linux (Ubuntu 22.04 LTS or later).
-  We originally recommended Ubuntu 20.04 (Python 3.8). As of November 2022, we recommend Ubuntu 22.04 or 22.10 (each use Python 3.10). Virtual machines are a good way to test the software on different versions of Ubuntu (we recommend [Multipass](https://multipass.run/) or [VirtualBox](https://www.virtualbox.org/)).
+  We originally recommended Ubuntu 20.04 (Python 3.8). As of November 2022, we recommend Ubuntu 22.04 or 22.10 (each use Python 3.10). Virtual machines are a good way to test the software on different versions of Ubuntu (we recommend [Multipass](https://multipass.run/install) or [VirtualBox](https://www.virtualbox.org/)).
   
     1. [Pre-requisites](#pre-requisites)
         * A **YouTube API key** is required to use the YouTube API. You can get one following the instructions found at [https://developers.google.com/youtube/v3/getting-started](https://developers.google.com/youtube/v3/getting-started).
