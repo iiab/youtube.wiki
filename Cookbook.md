@@ -116,7 +116,7 @@ A log file is generated in the `/output` directory. If you encounter any problem
   ```
 
 ### Serve the ZIM file
-To serve the ZIM file, you can use `kiwix-serve` (if you have it installed - see [Requirements](#requirements)):
+To serve the ZIM file, you can use `kiwix-serve` (See [kiwix-serve install tips](#kiwix-serve-install-tips) if you don't have it installed yet):
   ```bash
   kiwix-serve --port 8080 /output/test_<month-year>.zim
   ```
@@ -191,3 +191,17 @@ c) Copy file `libzim.so.8.1.0` and its 2 symbolic links `libzim.so`, `libzim.so.
 d) Run: `ldconfig`
   * OPTIONAL: Run `ldconfig -p | grep libzim` to verify it's installed.
   * OPTIONAL: Run `ldd libzim.so` to look at its dependencies.
+
+### Kiwix-serve install tips
+
+Kiwix-serve is one among 3 self-contained binaries provided in the [kiwix-tools](https://github.com/kiwix/kiwix-tools/blob/master/README.md). Here are 3 different ways to get it.
+
+1) Run `apt install kiwix-tools` which installs it along kiwix-manage and kiwix-search.
+2) Or, install Kiwix's latest official release from https://download.kiwix.org/release/kiwix-tools
+3) Or, install Kiwix's latest "nightly" build (experimental, risky) build from https://download.kiwix.org/nightly/ if you're helping test Kiwix's very latest.
+
+Example instructions to help with 2. or 3. above:
+
+a) Run: `wget https://download.kiwix.org/release/kiwix-tools-3.4.0.tar.xz`
+
+b) Run: `tar xvf kiwix-tools-3.4.0.tar.xz`
