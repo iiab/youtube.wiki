@@ -131,7 +131,7 @@ Youtube2zim may be functional, but we quickly run into some limitations if we wa
 ### Rename the videos
 When generating a ZIM file from a playlist, we want video titles to be crystal clear to field community learners. <!-- This is useful when the videos are not named in a way that is easy to understand. --> For example, if the playlist contains videos from different channels, source video titles often contain a flood of overwhelming and extraneous details like the name of the channel. <!-- This makes it difficult to understand what the video is about. -->
 
-So you can rename any subset of the videos using the `--custom-titles` option. This option requires you specify two (2) text files: <youtube-video-ids.txt> contains the YouTube IDs of each videos needing its title changed, and <custom-video-titles.txt> contains the customized (new) video titles. These two files must have the same number of lines, and refer to the videos in the same order.
+So you can rename any subset of the videos using the `--custom-titles` option. This option requires you specify any two (2) text files: `<youtube-video-ids.txt>` contains the YouTube IDs of each video needing its title changed, and `<custom-video-titles.txt>` contains the customized (new) video titles. These two files must have the same number of lines, and refer to the videos in the same order.
 
 Concretely: if the first line of the first file contains a URL like `https://www.youtube.com/watch?v=12345678910`, the first line of the second file must contain the customized (new) title for that video. And don't forget to add a newline character at the end of each line.
 
