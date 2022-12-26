@@ -9,31 +9,34 @@ The ZIM file format, being an open file format that stores wiki content for offl
    1. [Hardware](#hardware)
    2. [Software](#software)
         1. [Pre-requisites](#pre-requisites)
-        2. [Requirements](#requirements)
+        2. [Dependencies](#dependencies)
 3. [Installation](#wrench-installation)
-4. [Usage](#hammer-usage)
+4. [Usage](#usage)
     1. [Basic Usage](#basic-usage)
     2. [Troubleshooting](#troubleshooting)
     3. [Serving the ZIM file](#serving-the-zim-file)
-5. [Customization and Branding](#hammer-customization-and-branding)
+5. [Customization and Branding](#customization-and-branding)
     1. [Rename the videos](#rename-the-videos)
-    2. [Add custom logo and banner](#add-custom-logo-and-banner)
-    3. ...
+    2. [Add a custom profile image and banner](#add-a-custom-profile-image-and-banner)
+       1. [Tips for creating a custom profile image or banner](#tips-for-creating-a-custom-profile-image-or-banner)
+6. [Extra](#extra)
+    1. [Libzim Install tips](#libzim-install-tips)
+    2. [Kiwix-serve install tips](#kiwix-serve-install-tips)
 
 ## Before You Begin
 
 Please note this document is about our fork of the original youtube2zim project available right [here](https://github.com/iiab/youtube). The original project is available [here](https://github.com/openzim/youtube). The fork is used to test, develop new features and customize our own ZIM files. The original project is used to generate the official ZIM files.
 
 ## :hammer: Requirements
-1. [Hardware](#hardware)
+1. ### Hardware
   * 4GB RAM (or more depending on your needs, e.g using concurrency or compressing/encoding videos on the fly) 
   * 100GB disk space (or enough to hold the generated ZIM file)
 
-2. [Software](#software)
+2. ### Software
   * Linux (Ubuntu 22.04 LTS or later).
   We originally recommended Ubuntu 20.04 (Python 3.8). As of December 2022, we recommend Ubuntu 22.04 or 22.10 (each use Python 3.10). Virtual machines are a good way to test the software on different versions of Ubuntu (we recommend [Multipass](https://multipass.run/install) or [VirtualBox](https://www.virtualbox.org/)).
   
-    1. [Pre-requisites](#pre-requisites)
+    1. #### Pre-requisites
         * A **YouTube API key** is required to use the YouTube API. You can get one following the instructions found at [https://developers.google.com/youtube/v3/getting-started](https://developers.google.com/youtube/v3/getting-started).
 
         > The API key is subject to a [daily quota of 10,000 units](https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits). If you are interested, read how these are used up [here](https://developers.google.com/youtube/v3/determine_quota_cost). 
@@ -42,7 +45,7 @@ Please note this document is about our fork of the original youtube2zim project 
         * A **YouTube playlist ID** is also required. Youtube2zim requires it as argument to generate a ZIM file. Channel owners can categorize their videos by grouping them in public playlists. Each of these playlists has a link to access it through the YouTube Data API (v3). 
         However, it happens that videos are present in several different playlists or that these videos are simply not in any public playlist. In these cases, you have to create a playlist to group these videos and use the link. To do this, a YouTube channel is required and the playlist must be public.
         
-    2. [Requirements](#requirements)
+    2. #### Dependencies
         Youtube2zim requires the following dependencies:
         * `ffmpeg`, to convert the videos to the required format.
         * `curl` and `unzip` to install Javascript dependencies
@@ -115,7 +118,7 @@ A log file is generated in the `/output` directory. If you encounter any problem
   python3 ./youtube2zim --api-key <39-CHARACTERS> --id <34-CHARACTERS> --type playlist --name test --debug
   ```
 
-### Serve the ZIM file
+### Serving the ZIM file
 To serve the ZIM file, you can use `kiwix-serve` (See [kiwix-serve install tips](#kiwix-serve-install-tips) if you don't have it installed yet):
   ```bash
   kiwix-serve --port 8080 /output/test_<month-year>.zim
@@ -126,11 +129,12 @@ Youtube2zim may be functional, but we quickly run into some limitations if we wa
 
 ### Rename the videos
 When we generate a ZIM file from a playlist, we want to be able to rename the videos. This is useful when the videos are not named in a way that is easy to understand. For example, if the playlist contains videos from different channels, the videos are named after the channel. This makes it difficult to understand what the video is about. We can rename the videos using the `--custom-titles` option. This option takes two (2) text files as arguments: one contains the IDs of the videos and the other one contains the new titles. The two files must have the same number of lines, and refer to the videos in the same order. For example, if the first line of the first file contains a URL like `https://www.youtube.com/watch?v=12345678910`, the first line of the second file must contain the new title of the video. And don't forget to add a newline character at the end of each line. The following example shows how to use this option:
-  ```bash
+    ```bash
     python3 ./youtube2zim --api-key <39-CHARACTERS> --id <34-CHARACTERS> --type playlist --name test --custom-titles <youtube-video-ids.txt> <custom-video-titles.txt>
     ```
---- 
-**NOTE** Please note that any video that is not in the list of IDs will be ignored. This means that if you have a playlist with 100 videos and you only provide 10 IDs, the titles of the other 90 videos will not be changed. Also, an error will be raised if the number of lines in the two files is not the same, or if the two files are not provided.
+    --- 
+    **NOTE** Please note that any video that is not in the list of IDs will be ignored. This means that if you have a playlist with 100 videos and you only provide 10 IDs, the titles of the other 90 videos will not be changed. Also, an error will be raised if the number of lines in the two files is not the same, or if the two files are not provided.
+    ---
 
 ### Add a custom profile image and banner
 To add a custom profile image and banner, you need to have ready two (2) images URLs. We recommend using the following sizes:
