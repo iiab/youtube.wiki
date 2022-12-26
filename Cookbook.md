@@ -25,7 +25,7 @@ The ZIM file format, being an open file format that stores wiki content for offl
 
 ## Before You Begin
 
-This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.org) [fork](https://github.com/iiab/youtube) of Kiwix's [youtube2zim](https://github.com/openzim/youtube). Its purpose is used to test, develop and dramatically accelerate the customization of ZIM files tailored to actual schools' needs. <!-- The original project is used to generate the official ZIM files. -->
+This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.org) [fork](https://github.com/iiab/youtube) of Kiwix's [youtube2zim](https://github.com/openzim/youtube). Its purpose is to test, develop and dramatically accelerate the customization of ZIM files tailored to actual schools' needs. <!-- The original project is used to generate the official ZIM files. -->
 
 ## :hammer: Requirements
 1. ### Hardware
