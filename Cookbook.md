@@ -62,7 +62,7 @@ This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.
           ```bash
           sudo apt install libzim-dev
           ```
-          Alternatively, you can install a recent libzim from source (instead of libzim-dev) as described [here](https://github.com/openzim/libzim/blob/master/README.md) or just follow the [libzim install tips](#libzim-install-tips).
+          Alternatively, you can install a recent libzim from source (instead of libzim-dev) as described [upstream](https://github.com/openzim/libzim/blob/master/README.md) or just follow our [libzim install tips](#libzim-install-tips).
 
         * *OPTIONAL* `kiwix-serve`. This is not required to generate the ZIM file, but it is required to serve it. See [kiwix-serve install tips](#kiwix-serve-install-tips).
         
