@@ -58,10 +58,11 @@ This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.
         sudo apt install ffmpeg curl unzip python3 python3-pip python3-venv git
         ```
 
-        * libzim-dev to build the ZIM file. Alternatively, you can install a recent libzim from source (instead of libzim-dev) as described [here](https://github.com/openzim/libzim/blob/master/README.md) or just follow the [libzim install tips](#libzim-install-tips)
-        ```bash
-        sudo apt install libzim-dev
-        ```
+        * libzim-dev to build the ZIM file:
+          ```bash
+          sudo apt install libzim-dev
+          ```
+          Alternatively, you can install a recent libzim from source (instead of libzim-dev) as described [here](https://github.com/openzim/libzim/blob/master/README.md) or just follow the [libzim install tips](#libzim-install-tips).
 
         * *OPTIONAL* `kiwix-serve`. This is not required to generate the ZIM file, but it is required to serve it. See [kiwix-serve install tips](#kiwix-serve-install-tips).
         
