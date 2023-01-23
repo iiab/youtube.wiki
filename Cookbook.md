@@ -215,6 +215,6 @@ Kiwix-serve is one among 3 self-contained binaries provided in the [kiwix-tools]
 
 Example instructions to help with 2. or 3. above:
 
-a) Run: `wget https://download.kiwix.org/release/kiwix-tools-3.4.0.tar.xz`
+a) Run: `wget https://download.kiwix.org/release/kiwix-tools/kiwix-tools_linux-x86_64-3.4.0.tar.gz`
 
-b) Run: `tar xvf kiwix-tools-3.4.0.tar.xz`
+b) Run: `tar xvf kiwix-tools_linux-x86_64-3.4.0.tar.gz`
