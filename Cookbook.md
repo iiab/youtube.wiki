@@ -66,7 +66,7 @@ This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.
 
         * *OPTIONAL* `kiwix-serve`. This is not required to generate the ZIM file, but it is required to serve it. See [kiwix-serve install tips](#kiwix-serve-install-tips).
         
-Once the dependencies are installed, you can proceed to the youtube2zim [installation](#installation).
+Once the dependencies are installed, you can proceed to the youtube2zim [installation](#wrench-installation).
 
 ## :wrench: Installation
   1. Start by cloning [https://github.com/iiab/youtube](https://github.com/iiab/youtube) to `/opt/iiab/youtube`   
