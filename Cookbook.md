@@ -114,13 +114,9 @@ For example, to generate a ZIM file with the name `test` from a playlist, you ca
 RESULT: A ZIM file is generated in the `/output` directory.
 
 ### Troubleshooting
-If you encounter any problem, you can use the `--debug` option to get more information about the process. For example:
+A log file is generated in the `/output` directory. If you encounter any problem, you can use the `--debug` option to get more information about the process. For example:
   ```bash
   python3 ./youtube2zim --api-key <39-CHARACTERS> --id <34-CHARACTERS> --type playlist --name test --debug
-  ```
-You can also make the process generate a log file in `/output` directory by modifying line 34 of constants.py like this : 
-  ```python
-  logger = getLogger(NAME, level=logging.DEBUG, file="/output/run.log")
   ```
 
 ### Serving the ZIM file
