@@ -239,7 +239,7 @@ To use mediainfo to check the information about a downloaded video, you can foll
 
    1) Open a terminal window and navigate to the directory where the downloaded video is located.
    2) Run the following command to install mediainfo:
-          `sudo apt-get install mediainfo`
+          `sudo apt install mediainfo`
    3) Run the following command to display the technical information about the video:
           `mediainfo [video file name]`
 
