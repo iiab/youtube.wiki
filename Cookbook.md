@@ -229,7 +229,7 @@ You may want your ZIM file to contain videos with a specific resolution and file
   `yt-dlp -F https://www.youtube.com/watch?v=abcd1234`
 yt-dlp will return a list of all the available formats for the video (replace abcd1234 with the video url). The list will include the format code, resolution, file format, and other information about each format.
 
-Once you have the list of available formats, you can choose the one that matches the resolution you want and use the corresponding format code to download the video with the -f option. For example, if you want to download the video with a height of 720 pixels, you can use a format code like `bestvideo[height<=480]+bestaudio/best[height<=480]`.
+Once you have the list of available formats, you can choose the one that matches the resolution you want and use the corresponding format code to download the video with the -f option. For example, if you want to download the video with a height of 480 pixels, you can use a format code like `bestvideo[height<=480]+bestaudio/best[height<=480]`.
 
 In our case, however, you can default youtube2zim to a specific resolution when making ZIM file. To do so, add the wanted height in [lines 516 and 517 of your scraper.py file](https://github.com/iiab/youtube/blob/585fa65b9f0ac7428aa71b45ee221be1d728a1ef/youtube2zim/scraper.py#L516-517)
 
