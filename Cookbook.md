@@ -231,7 +231,7 @@ yt-dlp will return a list of all the available formats for the video (replace ab
 
 Once you have the list of available formats, you can choose the one that matches the resolution you want and use the corresponding format code to download the video with the -f option. For example, if you want to download the video with a height of 480 pixels, you can use a format code like `bestvideo[height<=480]+bestaudio/best[height<=480]`.
 
-In our case, however, you can default youtube2zim to a specific resolution when making ZIM file. To do so, add the wanted height in [lines 516 and 517 of your scraper.py file](https://github.com/iiab/youtube/blob/585fa65b9f0ac7428aa71b45ee221be1d728a1ef/youtube2zim/scraper.py#L516-517)
+In our case, however, you can default youtube2zim to a specific resolution when making ZIM file. To do so, add the wanted height in [lines 516 and 517 of your scraper.py file](https://github.com/iiab/youtube/blob/585fa65b9f0ac7428aa71b45ee221be1d728a1ef/youtube2zim/scraper.py#L516-L517)
 
 You may also want to check the information about a specific downloaded video, such as the resolution, frame rate, audio codec, and bit rate. One tool that you can use to do this is mediainfo, which is a command-line utility that displays technical information about multimedia files.
 
