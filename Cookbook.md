@@ -207,9 +207,9 @@ Once you have the list of available formats, you can choose the one that matches
 To default youtube2zim to a specific resolution when making ZIM file, add the wanted height in [lines 516 and 517 of your scraper.py file](https://github.com/iiab/youtube/blob/585fa65b9f0ac7428aa71b45ee221be1d728a1ef/youtube2zim/scraper.py#L516-L517)
 
 ### Media Information
-You may want to check the information about a specific downloaded video, such as the resolution, frame rate, audio codec, and bit rate. One tool that you can use to do this is mediainfo, which is a command-line utility that displays technical information about multimedia files.
+You may want to check the information about a specific downloaded video. One tool that you can use to do this is mediainfo, which is a command-line utility that displays technical information about multimedia files.
 
-To use mediainfo to check the information about a downloaded video, you can follow these steps:
+To use it, you can follow these steps:
 
    1) Open a terminal window and navigate to the directory where the downloaded video is located.
    2) Run the following command to install mediainfo:
@@ -217,7 +217,7 @@ To use mediainfo to check the information about a downloaded video, you can foll
    3) Run the following command to display the technical information about the video:
           `mediainfo [video file name]`
 
-Replace "[video file name]" with the name of the downloaded video file. Mediainfo will display information about the video, such as the resolution, frame rate, audio codec, and bit rate.
+Replace "[video file name]" with the name of the downloaded video file. Mediainfo will display information about the video, such as the resolution, frame rate, audio codec, and bitrate.
 
 ### Custom Profile Image or Banner Design
 - How do I avoid destroying the high-resolution focus of my (original) input profile or banner?
