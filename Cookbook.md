@@ -1,6 +1,6 @@
 <!--# Youtube2zim Cookbook-->
 
-# Create a ZIM file from a YouTube playlist
+# Create a Zim File From a YouTube Playlist
 
 The ZIM file format, being an open file format that stores wiki content for offline use, is a good candidate for non-wiki content as well. Thanks to the efforts of the openzim developers, it is possible to store YouTube videos in a ZIM file using [youtube2zim](https://github.com/openzim/youtube). This document, far from being an official guide, is a reference that details the lessons learned from multiple tests performed with youtube2zim and the workarounds used to perform some specific actions during the process of generating and serving a ZIM file.
 
@@ -14,15 +14,15 @@ The ZIM file format, being an open file format that stores wiki content for offl
 4. [Usage](#usage)
     1. [Basic Usage](#basic-usage)
     2. [Troubleshooting](#troubleshooting)
-    3. [Serving the ZIM file](#serving-the-zim-file)
+    3. [Serving the ZIM File](#serving-the-zim-file)
 5. [Customization and Branding](#customization-and-branding)
     1. [Rename the videos](#rename-the-videos)
-    2. [Add a custom profile image and banner](#add-a-custom-profile-image-and-banner)
-       1. [Tips for creating a custom profile image or banner](#tips-for-creating-a-custom-profile-image-or-banner)
+    2. [Add a Custom Profile Image and Banner](#add-a-custom-profile-image-and-banner)
 6. [Extra](#extra)
-    1. [Libzim Install tips](#libzim-install-tips)
-    2. [Kiwix-serve install tips](#kiwix-serve-install-tips)
-    3. [Specific Resolution tips](#specific-resolution-tips)
+    1. [Libzim Installation](#libzim-installation)
+    2. [Kiwix-serve Installation](#kiwix-serve-installation)
+    3. [Specific Resolution Setup](#specific-resolution-setup)
+    4. [Custom Profile Image or Banner Design](#custom-profile-image-or-banner-design)
 
 ## Before You Begin
 
@@ -63,9 +63,9 @@ This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.
           ```bash
           sudo apt install libzim-dev
           ```
-          Alternatively, you can install a recent libzim from source (instead of libzim-dev) as described [upstream](https://github.com/openzim/libzim/blob/master/README.md) or just follow our [libzim install tips](#libzim-install-tips).
+          Alternatively, you can install a recent libzim from source (instead of libzim-dev) as described [upstream](https://github.com/openzim/libzim/blob/master/README.md) or just follow our [libzim installation guide](#libzim-installation).
 
-        * *OPTIONAL* `kiwix-serve`. This is not required to generate the ZIM file, but it is required to serve it. See [kiwix-serve install tips](#kiwix-serve-install-tips).
+        * *OPTIONAL* `kiwix-serve`. This is not required to generate the ZIM file, but it is required to serve it. See [kiwix-serve installation tips](#kiwix-serve-installation).
         
 Once the dependencies are installed, you can proceed to the youtube2zim [installation](#wrench-installation).
 
@@ -124,8 +124,8 @@ You can also make the process generate a log file in `/output` directory by modi
   logger = getLogger(NAME, level=logging.DEBUG, file="/output/run.log")
   ```
 
-### Serving the ZIM file
-To serve the ZIM file, you can use `kiwix-serve` (See [kiwix-serve install tips](#kiwix-serve-install-tips) if you don't have it installed yet):
+### Serving the ZIM File
+To serve the ZIM file, you can use `kiwix-serve` (See [kiwix-serve installation](#kiwix-serve-installation) if you don't have it installed yet):
   ```bash
   kiwix-serve --port 8080 /output/test_<month-year>.zim
   ```
@@ -133,7 +133,7 @@ To serve the ZIM file, you can use `kiwix-serve` (See [kiwix-serve install tips]
 ## Customization and Branding
 Youtube2zim may be functional, but we quickly run into some limitations if we want to extend its scope. During our tests, we found that we needed to rename the videos. We also wanted to be able to add a custom logo and banner to the ZIM file. This section describes how to do this.
 
-### Rename the videos
+### Rename the Videos
 When generating a ZIM file from a playlist, we want video titles to be crystal clear to field community learners. <!-- This is useful when the videos are not named in a way that is easy to understand. --> For example, if the playlist contains videos from different channels, source video titles often contain a flood of overwhelming and extraneous details like the name of the channel. <!-- This makes it difficult to understand what the video is about. -->
 
 So you can rename any subset of the videos using the `--custom-titles` option. This option requires you specify any two (2) text files: `<youtube-video-ids.txt>` contains the YouTube IDs of each video needing its title changed, and `<custom-video-titles.txt>` contains the customized (new) video titles. These two files must have the same number of lines, and refer to the videos in the same order.
@@ -150,7 +150,7 @@ Example:
 > Any video not in <youtube-video-ids.txt> will not have its title customized. Example: if you have a playlist with 100 videos and --custom-titles specifies 10 IDs, the titles of the other 90 videos will not be changed. Also, an error will be raised if the number of lines in the two files is not the same, or if the two files are not provided.
 ---
 
-### Add a custom profile image and banner
+### Add a Custom Profile Image and Banner
 To add a custom profile image and banner, you need to have ready two (2) images URLs. We recommend using the following sizes:
   * Profile image: 100x100 pixels
   * Banner: 1060x175 pixels
@@ -160,7 +160,64 @@ We then use respectively the `--profile` and `--banner` options to add the image
   python3 ./youtube2zim --api-key <39-CHARACTERS> --id <34-CHARACTERS> --type playlist --name test --profile <url-of-image> --banner <url-of-image>
   ``` 
 
-### Tips for creating a custom profile image or banner
+## Extra
+### Libzim Installation
+
+When you need to install libzim, here are 3 different ways:
+
+1) Run `apt install libzim-dev` which installs libzim 7.2.0 from 2022-01-20 (on Ubuntu 22.04) or 7.2.2 from 2022-05-18 (on Ubuntu 22.10).
+2) Or, install Kiwix's latest official release from https://download.openzim.org/release/libzim/
+3) Or, install Kiwix's latest "nightly" build (experimental, risky) build from https://download.openzim.org/nightly/ if you're helping test Kiwix's very latest.
+
+Example instructions to help with 2. or 3. above:
+
+a) Run: `wget https://download.openzim.org/release/libzim/libzim_linux-x86_64-8.1.0.tar.gz`
+
+b) Run: `tar xvf libzim_linux-x86_64-8.1.0.tar.gz`
+
+c) Copy file `libzim.so.8.1.0` and its 2 symbolic links `libzim.so`, `libzim.so.8` from `libzim_linux-x86_64-8.1.0/lib/x86_64-linux-gnu` to directory:
+`/usr/local/lib/x86_64-linux-gnu/`
+
+d) Run: `ldconfig`
+  * OPTIONAL: Run `ldconfig -p | grep libzim` to verify it's installed.
+  * OPTIONAL: Run `ldd libzim.so` to look at its dependencies.
+
+### Kiwix-serve Installation
+
+Kiwix-serve is one among 3 self-contained binaries provided in the [kiwix-tools](https://github.com/kiwix/kiwix-tools/blob/master/README.md). Here are 3 different ways to get it.
+
+1) Run `apt install kiwix-tools` which installs it along kiwix-manage and kiwix-search.
+2) Or, install Kiwix's latest official release from https://download.kiwix.org/release/kiwix-tools
+3) Or, install Kiwix's latest "nightly" build (experimental, risky) build from https://download.kiwix.org/nightly/ if you're helping test Kiwix's very latest.
+
+Example instructions to help with 2. or 3. above:
+
+a) Run: `wget https://download.kiwix.org/release/kiwix-tools/kiwix-tools_linux-x86_64-3.4.0.tar.gz`
+
+b) Run: `tar xvf kiwix-tools_linux-x86_64-3.4.0.tar.gz`
+
+### Specific Resolution Setup
+You may want your ZIM file to contain videos with a specific resolution and file format. You can check which formats are available for the videos in your playlist with this command:
+  `yt-dlp -F https://www.youtube.com/watch?v=abcd1234`
+yt-dlp will return a list of all the available formats for the video (replace abcd1234 with the video url). The list will include the format code, resolution, file format, and other information about each format.
+
+Once you have the list of available formats, you can choose the one that matches the resolution you want and use the corresponding format code to download the video with the -f option. For example, if you want to download the video with a height of 480 pixels, you can use a format code like `bestvideo[height<=480]+bestaudio/best[height<=480]`.
+
+In our case, however, you can default youtube2zim to a specific resolution when making ZIM file. To do so, add the wanted height in [lines 516 and 517 of your scraper.py file](https://github.com/iiab/youtube/blob/585fa65b9f0ac7428aa71b45ee221be1d728a1ef/youtube2zim/scraper.py#L516-L517)
+
+You may also want to check the information about a specific downloaded video, such as the resolution, frame rate, audio codec, and bit rate. One tool that you can use to do this is mediainfo, which is a command-line utility that displays technical information about multimedia files.
+
+To use mediainfo to check the information about a downloaded video, you can follow these steps:
+
+   1) Open a terminal window and navigate to the directory where the downloaded video is located.
+   2) Run the following command to install mediainfo:
+          `sudo apt install mediainfo`
+   3) Run the following command to display the technical information about the video:
+          `mediainfo [video file name]`
+
+Replace "[video file name]" with the name of the downloaded video file. Mediainfo will display information about the video, such as the resolution, frame rate, audio codec, and bit rate.
+
+### Custom Profile Image or Banner Design
 - How do I avoid destroying the high-resolution focus of my (original) input profile or banner?
   - Always use an input images that are exactly the recommended sizes (100x100 px for profile and 1060x175 px for banner) to avoid blurry results.
 ---    
@@ -182,65 +239,9 @@ We use inkscape, a quality vector graphics software, to do this.
   - To make sure you are exporting the right part, click on the page option in the sidebar that opens.
   - Choose the target location for the export, enter a name and voila, you have a 1060x175 px banner to your liking.
 
-### Code
-
+---
+**CODE**
 - youtube2zim's `--banner` command-line help: [youtube2zim/entrypoint.py#L144-L146](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/entrypoint.py#L144-L146)
 - Input banner will be "thumbnailed" automatically, if it's larger than 1060×175: [youtube2zim/scraper.py#L440](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/scraper.py#L440)
 - 9 possible banner sizes result, depending on browser width: [youtube2zim/templates/assets/home.css#L406-L456](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/templates/assets/home.css#L406-L456)
-
-## Extra
-### Libzim install tips
-
-When you need to install libzim, here are 3 different ways:
-
-1) Run `apt install libzim-dev` which installs libzim 7.2.0 from 2022-01-20 (on Ubuntu 22.04) or 7.2.2 from 2022-05-18 (on Ubuntu 22.10).
-2) Or, install Kiwix's latest official release from https://download.openzim.org/release/libzim/
-3) Or, install Kiwix's latest "nightly" build (experimental, risky) build from https://download.openzim.org/nightly/ if you're helping test Kiwix's very latest.
-
-Example instructions to help with 2. or 3. above:
-
-a) Run: `wget https://download.openzim.org/release/libzim/libzim_linux-x86_64-8.1.0.tar.gz`
-
-b) Run: `tar xvf libzim_linux-x86_64-8.1.0.tar.gz`
-
-c) Copy file `libzim.so.8.1.0` and its 2 symbolic links `libzim.so`, `libzim.so.8` from `libzim_linux-x86_64-8.1.0/lib/x86_64-linux-gnu` to directory:
-`/usr/local/lib/x86_64-linux-gnu/`
-
-d) Run: `ldconfig`
-  * OPTIONAL: Run `ldconfig -p | grep libzim` to verify it's installed.
-  * OPTIONAL: Run `ldd libzim.so` to look at its dependencies.
-
-### Kiwix-serve install tips
-
-Kiwix-serve is one among 3 self-contained binaries provided in the [kiwix-tools](https://github.com/kiwix/kiwix-tools/blob/master/README.md). Here are 3 different ways to get it.
-
-1) Run `apt install kiwix-tools` which installs it along kiwix-manage and kiwix-search.
-2) Or, install Kiwix's latest official release from https://download.kiwix.org/release/kiwix-tools
-3) Or, install Kiwix's latest "nightly" build (experimental, risky) build from https://download.kiwix.org/nightly/ if you're helping test Kiwix's very latest.
-
-Example instructions to help with 2. or 3. above:
-
-a) Run: `wget https://download.kiwix.org/release/kiwix-tools/kiwix-tools_linux-x86_64-3.4.0.tar.gz`
-
-b) Run: `tar xvf kiwix-tools_linux-x86_64-3.4.0.tar.gz`
-
-### Specific Resolution tips
-You may want your ZIM file to contain videos with a specific resolution and file format. You can check which formats are available for the videos in your playlist with this command:
-  `yt-dlp -F https://www.youtube.com/watch?v=abcd1234`
-yt-dlp will return a list of all the available formats for the video (replace abcd1234 with the video url). The list will include the format code, resolution, file format, and other information about each format.
-
-Once you have the list of available formats, you can choose the one that matches the resolution you want and use the corresponding format code to download the video with the -f option. For example, if you want to download the video with a height of 480 pixels, you can use a format code like `bestvideo[height<=480]+bestaudio/best[height<=480]`.
-
-In our case, however, you can default youtube2zim to a specific resolution when making ZIM file. To do so, add the wanted height in [lines 516 and 517 of your scraper.py file](https://github.com/iiab/youtube/blob/585fa65b9f0ac7428aa71b45ee221be1d728a1ef/youtube2zim/scraper.py#L516-L517)
-
-You may also want to check the information about a specific downloaded video, such as the resolution, frame rate, audio codec, and bit rate. One tool that you can use to do this is mediainfo, which is a command-line utility that displays technical information about multimedia files.
-
-To use mediainfo to check the information about a downloaded video, you can follow these steps:
-
-   1) Open a terminal window and navigate to the directory where the downloaded video is located.
-   2) Run the following command to install mediainfo:
-          `sudo apt install mediainfo`
-   3) Run the following command to display the technical information about the video:
-          `mediainfo [video file name]`
-
-Replace "[video file name]" with the name of the downloaded video file. Mediainfo will display information about the video, such as the resolution, frame rate, audio codec, and bit rate.
+---
