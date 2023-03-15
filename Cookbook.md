@@ -8,7 +8,7 @@ The ZIM file format, being an open file format that stores wiki content for offl
 2. [Requirements](#hammer-requirements)
    1. [Hardware](#hardware)
    2. [Software](#software)
-        1. [Pre-requisites](#pre-requisites)
+        1. [Prerequisites](#pre-requisites)
         2. [Dependencies](#dependencies)
 3. [Installation](#wrench-installation)
 4. [Usage](#usage)
@@ -38,7 +38,7 @@ This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.
   * Linux (Ubuntu 22.04 LTS or later).
   We originally recommended Ubuntu 20.04 (Python 3.8). As of December 2022, we recommend Ubuntu 22.04 or 22.10 (each use Python 3.10). Virtual machines are a good way to test the software on different versions of Ubuntu (we recommend [Multipass](https://multipass.run/install) or [VirtualBox](https://www.virtualbox.org/)).
   
-    1. #### Pre-requisites
+    1. #### Prerequisites
         * A **YouTube API key** is required to use the YouTube API. You can get one following the instructions found at [https://developers.google.com/youtube/v3/getting-started](https://developers.google.com/youtube/v3/getting-started).
 
         > The API key is subject to a [daily quota of 10,000 units](https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits). If you are interested, read how these are used up [here](https://developers.google.com/youtube/v3/determine_quota_cost). 
