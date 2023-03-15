@@ -16,7 +16,7 @@ The ZIM file format, being an open file format that stores wiki content for offl
     2. [Troubleshooting](#troubleshooting)
     3. [Serving the ZIM File](#serving-the-zim-file)
 5. [Customization and Branding](#customization-and-branding)
-    1. [Rename the videos](#rename-the-videos)
+    1. [Rename The Videos](#rename-the-videos)
     2. [Add a Custom Profile Image and Banner](#add-a-custom-profile-image-and-banner)
 6. [Extra](#extra)
     1. [Libzim Installation](#libzim-installation)
