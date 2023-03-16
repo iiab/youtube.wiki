@@ -39,12 +39,12 @@ This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.
   We originally recommended Ubuntu 20.04 (Python 3.8). As of December 2022, we recommend Ubuntu 22.04 or 22.10 (each use Python 3.10). Virtual machines are a good way to test the software on different versions of Ubuntu (we recommend [Multipass](https://multipass.run/install) or [VirtualBox](https://www.virtualbox.org/)).
   
     1. #### Prerequisites
-        * A **YouTube API key** is required to use the YouTube API. You can get one following the instructions found at [https://developers.google.com/youtube/v3/getting-started](https://developers.google.com/youtube/v3/getting-started).
+       * A **YouTube API key** is required to use the YouTube API. You can get one following the instructions found at [https://developers.google.com/youtube/v3/getting-started](https://developers.google.com/youtube/v3/getting-started).
 
-        > The API key is subject to a [daily quota of 10,000 units](https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits). If you are interested, read how these are used up [here](https://developers.google.com/youtube/v3/determine_quota_cost). 
-        > To prevent your quota from being instantly used up when adjusting parameters or just branding, calculate ahead of time how many videos you will need to download and how many units each video will cost you. You can use the [YouTube API Explorer](https://developers.google.com/youtube/v3/docs/videos/list) to get an idea of the number of units required to download a video.
+         > The API key is subject to a [daily quota of 10,000 units](https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits). If you are interested, read how these are used up [here](https://developers.google.com/youtube/v3/determine_quota_cost). 
+         > To prevent your quota from being instantly used up when adjusting parameters or just branding, calculate ahead of time how many videos you will need to download and how many units each video will cost you. You can use the [YouTube API Explorer](https://developers.google.com/youtube/v3/docs/videos/list) to get an idea of the number of units required to download a video.
         
-        * A **YouTube playlist ID** is also required. Youtube2zim requires it as argument to generate a ZIM file. Channel owners can categorize their videos by grouping them in public playlists. Each of these playlists has a link to access it through the YouTube Data API (v3). 
+       * A **YouTube playlist ID** is also required. Youtube2zim requires it as argument to generate a ZIM file. Channel owners can categorize their videos by grouping them in public playlists. Each of these playlists has a link to access it through the YouTube Data API (v3). 
         However, it happens that videos are present in several different playlists or that these videos are simply not in any public playlist. In these cases, you have to create a playlist to group these videos and use the link. To do this, a YouTube channel is required and the playlist must be public.
         
     2. #### Dependencies
@@ -79,7 +79,7 @@ Once the dependencies are installed, you can proceed to the youtube2zim [install
      git clone https://github.com/iiab/youtube
      ```
 
-     > **NB** Since some changes highlighted in this document are not yet merged in `main` branch of https://github.com/iiab/youtube, please refer for now to `main` branch of https://github.com/deldesir/youtube for this step.
+     > Since some changes highlighted in this document are not yet merged in `main` branch of https://github.com/iiab/youtube, please refer for now to `main` branch of https://github.com/deldesir/youtube for this step.
 
   2. Install the dependencies in a virtual environment:
 
@@ -110,13 +110,12 @@ For example, to generate a ZIM file with the name `test` from a playlist, you ca
   ```bash
   python3 ./youtube2zim --api-key <39-CHARACTERS> --id <34-CHARACTERS> --type playlist --name test
   ```
----
-**NOTE**
+
 > If you want to generate one ZIM file per playlist, use [youtube2zim-playlists](https://github.com/openzim/youtube#youtube2zim-playlists) instead, which is a wrapper around youtube2zim:
-  ```bash
-  python3 ./youtube2zim/playlists --indiv-playlists --api-key <39-CHARACTERS> --type user --id <34-CHARACTERS> --playlists-name="<34-CHARACTERS>_en_playlist-{playlist_id}"
-  ```
----
+>   ```bash
+>   python3 ./youtube2zim/playlists --indiv-playlists --api-key <39-CHARACTERS> --type user --id <34-CHARACTERS> --playlists-name="<34-CHARACTERS>_en_playlist-{playlist_id}"
+>   ```
+
 RESULT: A ZIM file is generated in the `/output` directory.
 
 ### Troubleshooting
@@ -150,10 +149,7 @@ Example:
     python3 ./youtube2zim --api-key <39-CHARACTERS> --id <34-CHARACTERS> --type playlist --name test --custom-titles <youtube-video-ids.txt> <custom-video-titles.txt>
     ```
 
----
-**NOTE**
 > Any video not in <youtube-video-ids.txt> will not have its title customized. Example: if you have a playlist with 100 videos and --custom-titles specifies 10 IDs, the titles of the other 90 videos will not be changed. Also, an error will be raised if the number of lines in the two files is not the same, or if the two files are not provided.
----
 
 ### Add a Custom Profile Image and Banner
 To add a custom profile image and banner, you need to have ready two (2) images URLs. We recommend using the following sizes:
@@ -210,7 +206,7 @@ Once you have the list of available formats, you can choose the one that matches
 
 To default youtube2zim to a specific resolution when making ZIM file, add the wanted height in [lines 516 and 517 of your scraper.py file](https://github.com/iiab/youtube/blob/585fa65b9f0ac7428aa71b45ee221be1d728a1ef/youtube2zim/scraper.py#L516-L517)
 
-> NB ZIM files generally use the VP8 [codec](https://support.google.com/youtube/answer/1722171) in 2023, but in future might favor VP9 or AV1: [openzim/python-scraperlib#79](https://github.com/openzim/python-scraperlib/issues/79)
+> ZIM files generally use the VP8 [codec](https://support.google.com/youtube/answer/1722171) in 2023, but in future might favor VP9 or AV1: [openzim/python-scraperlib#79](https://github.com/openzim/python-scraperlib/issues/79)
 
 ### Video Details via `mediainfo`
 To display technical info (e.g. video encoding details) for a particular video file, consider running `mediainfo` at the command-line:
@@ -225,10 +221,9 @@ Replace "[video filename]" with the path/filename of any downloaded video. [Medi
 ### Custom Profile Image or Banner Design
 - How do I avoid destroying the high-resolution focus of my (original) input profile or banner?
   - Always use an input images that are exactly the recommended sizes (100x100 px for profile and 1060x175 px for banner) to avoid blurry results.
----    
-> If your input images are smaller than the recommended sizes, you're losing an opportunity to provide higher-resolution imagery.
-> If they are larger, they will be thumbnailed (scaled down) just enough to fit the recommended sizes.  (Its X and Y dimensions will be scaled down in the same proportion.)
----
+
+    > If your input image(s) are smaller than the recommended sizes, you're losing an opportunity to provide higher-resolution imagery.
+    > If they are larger, they will be thumbnailed (scaled down) which might be very ugly — crop your image(s) to the correct aspect ratio in advance if possible!
 - Which part of my (original) input banner is actually used?
   - If your input banner is too tall, only its top will be used.
   - If your input banner is too wide, only its left side will be used.
@@ -244,9 +239,7 @@ We use inkscape, a quality vector graphics software, to do this.
   - To make sure you are exporting the right part, click on the page option in the sidebar that opens.
   - Choose the target location for the export, enter a name and voila, you have a 1060x175 px banner to your liking.
 
----
-**CODE**
-- youtube2zim's `--banner` command-line help: [youtube2zim/entrypoint.py#L144-L146](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/entrypoint.py#L144-L146)
-- Input banner will be "thumbnailed" automatically, if it's larger than 1060×175: [youtube2zim/scraper.py#L440](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/scraper.py#L440)
-- 9 possible banner sizes result, depending on browser width: [youtube2zim/templates/assets/home.css#L406-L456](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/templates/assets/home.css#L406-L456)
----
+> **CODE**
+> - youtube2zim's `--banner` command-line help: [youtube2zim/entrypoint.py#L144-L146](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/entrypoint.py#L144-L146)
+> - Input banner will be "thumbnailed" automatically, if it's larger than 1060×175: [youtube2zim/scraper.py#L440](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/scraper.py#L440)
+> - 9 possible banner sizes result, depending on browser width: [youtube2zim/templates/assets/home.css#L406-L456](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/templates/assets/home.css#L406-L456)
