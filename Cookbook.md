@@ -153,8 +153,8 @@ Example:
 
 ### Add a Custom Profile Image and Banner
 To add a custom profile image and banner, you need to have ready two (2) images URLs. We recommend using the following sizes:
-  * Profile image: 100x100 pixels
-  * Banner: 1060x175 pixels
+  * Profile image: 100×100 pixels
+  * Banner: 1060×175 pixels
 
 We then use respectively the `--profile` and `--banner` options to add the images to the ZIM file. Each of these options take one (1) argument: the URL of the image. The following command shows how to use these options:
   ```bash
@@ -220,7 +220,7 @@ Replace "[video filename]" with the path/filename of any downloaded video. [Medi
 
 ### Custom Profile Image or Banner Design
 - How do I avoid destroying the high-resolution focus of my (original) input profile or banner?
-  - Always use an input images that are exactly the recommended sizes (100x100 px for profile and 1060x175 px for banner) to avoid blurry results.
+  - Always use an input images that are exactly the recommended sizes (100×100 px for profile and 1060×175 px for banner) to avoid blurry results.
 
     > If your input image(s) are smaller than the recommended sizes, you're losing an opportunity to provide higher-resolution imagery.
     > If they are larger, they will be thumbnailed (scaled down) which might be very ugly — crop your image(s) to the correct aspect ratio in advance if possible!
