@@ -79,7 +79,7 @@ Once the dependencies are installed, you can proceed to the youtube2zim [install
      git clone https://github.com/iiab/youtube
      ```
 
-> **NB** Since some changes highlighted in this document are not yet merged in `main` branch of https://github.com/iiab/youtube, please refer for now to `main` branch of https://github.com/deldesir/youtube for this step.
+     > **NB** Since some changes highlighted in this document are not yet merged in `main` branch of https://github.com/iiab/youtube, please refer for now to `main` branch of https://github.com/deldesir/youtube for this step.
 
   2. Install the dependencies in a virtual environment:
 
