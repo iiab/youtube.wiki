@@ -21,7 +21,7 @@ The ZIM file format, being an open file format that stores wiki content for offl
 6. [Extra](#extra)
     1. [Libzim Installation](#libzim-installation)
     2. [Kiwix-serve Installation](#kiwix-serve-installation)
-    3. [Specific Resolution Setup](#specific-resolution-setup)
+    3. [Video Format/Resolution Choices](#video-formatresolution-choices)
     4. [Video Details via `mediainfo`](#video-details-via-mediainfo)
     5. [Custom Profile Image or Banner Design](#custom-profile-image-or-banner-design)
 
@@ -201,7 +201,7 @@ a) Run: `wget https://download.kiwix.org/release/kiwix-tools/kiwix-tools_linux-x
 
 b) Run: `tar xvf kiwix-tools_linux-x86_64-3.4.0.tar.gz`
 
-### Specific Resolution Setup
+### Video Format/Resolution Choices
 You may want your ZIM file to contain videos with a specific resolution and file format. You can check which formats are available for the videos in your playlist with this command:
   `yt-dlp -F https://www.youtube.com/watch?v=abcd1234`
 yt-dlp will return a list of all the available formats for the video (replace abcd1234 with the video url). The list will include the format code, resolution, file format, and other information about each format.
