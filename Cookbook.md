@@ -31,7 +31,7 @@ This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.
 
 ## :hammer: Requirements
 1. ### Hardware
-  * 4GB RAM (or more depending on your needs, e.g using concurrency or compressing/encoding videos on the fly) 
+  * 4GB RAM (or more depending on your needs, e.g. using concurrency or compressing/encoding videos on the fly) 
   * 100GB disk space (or enough to hold the generated ZIM file)
 
 2. ### Software
