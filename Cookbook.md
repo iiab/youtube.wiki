@@ -71,26 +71,30 @@ This document explains the [Internet-in-a-Box (IIAB)](https://internet-in-a-box.
 Once the dependencies are installed, you can proceed to the youtube2zim [installation](#wrench-installation).
 
 ## :wrench: Installation
-  1. Start by cloning [https://github.com/iiab/youtube](https://github.com/iiab/youtube) to `/opt/iiab/youtube`   
-  ```
-  mkdir -p /opt/iiab/
-  cd /opt/iiab/
-  git clone https://github.com/iiab/youtube
-  ```
+  1. Start by cloning [https://github.com/iiab/youtube](https://github.com/iiab/youtube) to `/opt/iiab/youtube`
+
+     ```
+     mkdir -p /opt/iiab/
+     cd /opt/iiab/
+     git clone https://github.com/iiab/youtube
+     ```
+
 > **NB** Since some changes highlighted in this document are not yet merged in `main` branch of https://github.com/iiab/youtube, please refer for now to `main` branch of https://github.com/deldesir/youtube for this step.
 
   2. Install the dependencies in a virtual environment:
-  ```
-  cd youtube/
-  python3 -m venv venv
-  source venv/bin/activate
-  pip3 install -r requirements.txt
-  ```
 
-  3. Install the javascript dependencies:
-  ```bash
-  ./get_js_dep.sh
-  ```
+     ```
+     cd youtube/
+     python3 -m venv venv
+     source venv/bin/activate
+     pip3 install -r requirements.txt
+     ```
+
+  3. Install the JavaScript dependencies:
+
+     ```
+     ./get_js_dep.sh
+     ```
 
 ## Usage
 For the following examples, we assume that you are in the `/opt/iiab/youtube` directory and that you have activated the virtual environment.
