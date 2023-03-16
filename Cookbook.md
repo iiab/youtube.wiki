@@ -210,6 +210,8 @@ Once you have the list of available formats, you can choose the one that matches
 
 To default youtube2zim to a specific resolution when making ZIM file, add the wanted height in [lines 516 and 517 of your scraper.py file](https://github.com/iiab/youtube/blob/585fa65b9f0ac7428aa71b45ee221be1d728a1ef/youtube2zim/scraper.py#L516-L517)
 
+> NB ZIM files generally use the VP8 [codec](https://support.google.com/youtube/answer/1722171) in 2023, but in future might favor VP9 or AV1: [openzim/python-scraperlib#79](https://github.com/openzim/python-scraperlib/issues/79)
+
 ### Video Details via `mediainfo`
 To display technical info (e.g. video encoding details) for a particular video file, consider running `mediainfo` at the command-line:
 
