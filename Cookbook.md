@@ -22,7 +22,7 @@ The ZIM file format, being an open file format that stores wiki content for offl
     1. [Libzim Installation](#libzim-installation)
     2. [Kiwix-serve Installation](#kiwix-serve-installation)
     3. [Specific Resolution Setup](#specific-resolution-setup)
-    4. [Media Information](#media-information)
+    4. [Video Details via `mediainfo`](#video-details-via-mediainfo)
     5. [Custom Profile Image or Banner Design](#custom-profile-image-or-banner-design)
 
 ## Before You Begin
@@ -210,16 +210,15 @@ Once you have the list of available formats, you can choose the one that matches
 
 To default youtube2zim to a specific resolution when making ZIM file, add the wanted height in [lines 516 and 517 of your scraper.py file](https://github.com/iiab/youtube/blob/585fa65b9f0ac7428aa71b45ee221be1d728a1ef/youtube2zim/scraper.py#L516-L517)
 
-### Media Information
-You may want to check the information about a specific downloaded video. One tool that you can use to do this is mediainfo, which is a command-line utility that displays technical information about multimedia files.
+### Video Details via `mediainfo`
+To display technical info (e.g. video encoding details) for a particular video file, consider running `mediainfo` at the command-line:
 
-To use it, you can follow these step:
-   1) Run the following command to install mediainfo (if it's not installed yet):
+   1) To install mediainfo, run:
           `sudo apt install mediainfo`
-   2) Run the following command to display the technical information about the video:
-          `mediainfo [video file name]`
+   2) Run it:
+          `mediainfo [video filename]`
 
-Replace "[video file name]" with the name (or the path) of the downloaded video file. Mediainfo will display information about the video, such as the resolution, frame rate, audio codec, and bitrate.
+Replace "[video filename]" with the path/filename of any downloaded video. [MediaInfo](https://en.wikipedia.org/wiki/MediaInfo) will show the video's resolution, frame rate, audio codec, bitrate, etc.
 
 ### Custom Profile Image or Banner Design
 - How do I avoid destroying the high-resolution focus of my (original) input profile or banner?
