@@ -223,13 +223,12 @@ Replace "[video filename]" with the path/filename of any downloaded video. [Medi
   - Always use an input images that are exactly the recommended sizes (100×100 px for profile and 1060×175 px for banner) to avoid blurry results.
 
     > If your input image(s) are smaller than the recommended sizes, you're losing an opportunity to provide higher-resolution imagery.
-    > If they are larger, they will be thumbnailed (scaled down) which might be very ugly — crop your image(s) to the correct aspect ratio in advance if possible!
-- Which part of my (original) input banner is actually used?
+    > If they are larger, they will be thumbnailed (scaled down) which might be very ugly — crop your image(s) to the correct aspect ratio, or else...
+- If I don't use the correct aspect ratio (e.g. 1060×175), which part of my original/input banner image is actually used?
   - If your input banner is too tall, only its top will be used.
   - If your input banner is too wide, only its left side will be used.
 
-- How to create a 1060x175 banner from a large photo?
-We use inkscape, a quality vector graphics software, to do this. 
+- How to create a 1060x175 banner from a large photo?  Using [Inkscape](https://en.wikipedia.org/wiki/Inkscape), a quality vector graphics software, is one option: 
   - Open and create a blank document with this software. 
   - In the file tab, click on Document Properties (Shift+Control+D). In the side window that opens, enter the dimensions 1060 (width) and 175 (height) in px to resize the page.
   - Zoom in enough on the page to draw a rectangle in a color of your choice that is the same size as the page.
