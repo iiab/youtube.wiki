@@ -24,6 +24,7 @@ The ZIM file format, being an open file format that stores wiki content for offl
     3. [Video Format/Resolution Choices](#video-formatresolution-choices)
     4. [Video Details via `mediainfo`](#video-details-via-mediainfo)
     5. [Custom Profile Image or Banner Design](#custom-profile-image-or-banner-design)
+    6. [Make a Subset](#make-a-subset)
 
 ## Before You Begin
 
@@ -242,3 +243,9 @@ Replace "[video filename]" with the path/filename of any downloaded video. [Medi
 > - youtube2zim's `--banner` command-line help: [youtube2zim/entrypoint.py#L144-L146](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/entrypoint.py#L144-L146)
 > - Input banner will be "thumbnailed" automatically, if it's larger than 1060×175: [youtube2zim/scraper.py#L440](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/scraper.py#L440)
 > - 9 possible banner sizes result, depending on browser width: [youtube2zim/templates/assets/home.css#L406-L456](https://github.com/openzim/youtube/blob/a108e002b4b5b3ddcd3bcf960e12a7288b1b2cb2/youtube2zim/templates/assets/home.css#L406-L456)
+
+### Make a Subset
+**Options:**
+- `--subset`: The sort order of the videos in the subset. Valid options are recent (most recent videos), popularity (most popular videos based on view count), or viewed-year (most viewed videos based on views per year). Default is recent.
+- `--max-videos`: The maximum number of videos to include in the subset. Cannot be used with --subset-size.
+- `--subset-size`: The maximum size of the subset in megabytes. Cannot be used with --max-videos.
